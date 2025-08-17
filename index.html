@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CASH-R Initiatives</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./images/cashr-logo-removebg-preview.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/cashr-logo-removebg-preview.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="48x48"
+      href="./images/cashr-logo-removebg-preview.png"
+    />
+    <style>
+      /* Global Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Open Sans", sans-serif;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: #06752e;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: #055d25;
+        transform: translateY(-2px);
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #06752e;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      p {
+        margin-bottom: 20px;
+        color: #555;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .highlight {
+        color: #06752e;
+        font-weight: 600;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #06752e;
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-item {
+        margin-left: 30px;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #06752e;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        background-color: #06752e;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        height: 80vh;
+      }
+
+      .hero-slider {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .slide.active {
+        opacity: 1;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        padding: 20px;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        color: white;
+      }
+
+      /* About Section */
+      .about {
+        background-color: #f1f8f1;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .about-text h2 {
+        margin-bottom: 20px;
+      }
+
+      .about-text p {
+        margin-bottom: 20px;
+      }
+
+      /* Services Section */
+      .services {
+        background-color: white;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .service-card {
+        background-color: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-icon {
+        font-size: 40px;
+        color: #06752e;
+        margin-bottom: 20px;
+      }
+
+      .service-title {
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+
+      /* Gallery Section */
+      .gallery {
+        background-color: #f1f8f1;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      .gallery-item iframe {
+        width: 100%;
+        height: 250px;
+        border: none;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover iframe {
+        transform: scale(1.05);
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 15px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        text-align: center;
+      }
+
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+
+      /* Contact Section */
+      .contact {
+        background-color: #f8f9fa;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .contact-info h3 {
+        margin-bottom: 20px;
+      }
+
+      .contact-info p {
+        margin-bottom: 15px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      .contact-form textarea {
+        height: 150px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #06752e;
+        color: white;
+        padding: 60px 0 20px;
+      }
+
+      .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-icons a {
+        color: white;
+        font-size: 20px;
+        transition: color 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        color: #06752e;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .about-content,
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .about-img,
+        .contact-map {
+          margin-bottom: 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .nav-menu {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 70px);
+          background-color: white;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          transition: 0.3s;
+          box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .nav-item {
+          margin: 20px 0;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .about-text,
+        .about-img {
+          order: 1;
+        }
+
+        .about-text {
+          margin-bottom: 30px;
+        }
+
+        .gallery-grid,
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .hero {
+          height: 70vh;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container header-container">
+        <a
+          href="#"
+          class="logo"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: #000;
+            font-size: 18px;
+            white-space: nowrap;
+          "
+        >
+          <img
+            alt="logo"
+            src="./images/cashr-logo-removebg-preview.png"
+            style="height: 80px; width: 80px; object-fit: contain"
+          />
+          <span style="font-size: clamp(12px, 2vw, 18px)"
+            >CASH-R Initiatives</span
+          >
+        </a>
+
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item">
+            <a href="#services" class="nav-link">Services</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+        <div class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="hero">
+      <div class="hero-slider">
+        <div class="slide active">
+          <img src="/images/4.jpg" alt="Mountain landscape" />
+        </div>
+        <div class="slide">
+          <img src="./images/9.jpg" alt="Mountain lake" />
+        </div>
+        <div class="slide">
+          <img src="./images/10.jpg" alt="Community members holding banners" />
+        </div>
+      </div>
+      <div class="hero-content">
+        <h1>Let's Grow a Movement</h1>
+        <p>
+          Our planet needs our support now more than ever. Trees combat climate
+          change by reducing temperatures, absorbing carbon dioxide, and
+          protecting wildlife. Environmental awareness will therefore in no
+          small way produce a more conscious environmental community.
+        </p>
+        <a href="#donate" class="btn">Donate Now</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="about-content">
+          <div class="about-text">
+            <h2>About Us</h2>
+            <p>
+              Welcome to Community Actions for Sustainable and Resilience
+              Habitats Initiatives (CASH-R Initiatives), a dedicated
+              organization committed to driving positive change in the realms of
+              climate change, environmental protection, and urban forestry.
+            </p>
+            <p>
+              We believe that every tree planted becomes a beacon of hope for a
+              sustainable future. In nurturing nature, we cultivate resilience,
+              embrace harmony, and sow the seeds of lasting change.
+            </p>
+            <p>
+              Our mission is to create an eco-friendly environment by promoting
+              environmental safety programs and ensuring people become more
+              conscious of their surroundings. We work tirelessly to protect our
+              planet through various initiatives including public awareness
+              campaigns, tree planting programs, and rural sensitization
+              efforts.
+            </p>
+            <a href="#services" class="btn">Learn More</a>
+          </div>
+          <div class="about-img">
+            <img src="./images/12.png" alt="Arch. Hadiza A. Badamasi, CEO" />
+            <h3>Arch. Hadiza A. Badamasi, CEO</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+      <div class="container">
+        <div class="text-center">
+          <h2>Our Work</h2>
+          <p>
+            Discover how we're making a difference in our communities and
+            beyond.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-microphone-alt"></i>
+            </div>
+            <h3 class="service-title">Public Awareness Campaign</h3>
+            <p>
+              CASH-R Initiative engages in numerous environmental awareness
+              campaigns, talk shows, and other activities aimed at sensitizing
+              the public on the dangers of mismanagement of the environment,
+              ways of adaptation, and advocating for more sustainable practices
+              to combat climate change.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-tree"></i>
+            </div>
+            <h3 class="service-title">Planting a Tree Program</h3>
+            <p>
+              Trees have a major contribution to the sustenance of the
+              environment as they provide oxygen, improve air quality, maintain
+              climate, conserve water, preserve soil, and support wildlife. The
+              importance of saving a tree cannot be overemphasized.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-ruler-combined"></i>
+            </div>
+            <h3 class="service-title">Rural Awareness Campaign</h3>
+            <p>
+              Because of our strong commitment to working together to achieve a
+              common goal, our sensitization program is not limited to urban
+              areas but also aims to educate and sensitize people in rural
+              areas.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-sun"></i>
+            </div>
+            <h3 class="service-title">Climate Change Awareness</h3>
+            <p>
+              Every generation has its own monumental challenges, and ours is
+              climate change, which is the biggest threat we are currently
+              facing. According to the United Nations, climate change refers to
+              long-term shifts in temperatures and weather patterns caused by
+              human activities and natural events.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3 class="service-title">Saving a Tree Program</h3>
+            <p>
+              CASH-R Initiatives visits different public places and communities
+              such as schools, houses, offices, hospitals, and donates trees
+              with the permission of individuals, organizations, and government
+              authorities to support our public awareness campaign.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="service-title">Environmental Safety Program</h3>
+            <p>
+              CASH-R Initiative believes strongly in creating an eco-friendly
+              environment. That's why we take the issue of environmental safety
+              programs seriously, ensuring that people become more conscious of
+              their surroundings and involve themselves more in environmental
+              protection management practices.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section with Video -->
+    <section id="gallery" class="section gallery">
+      <div class="container">
+        <div class="text-center">
+          <h2>Our Activities</h2>
+          <p>See how we're making a difference in our communities.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <iframe
+              width="100%"
+              height="250"
+              src="https://www.youtube.com/embed/NXHc-jRX_cc?autoplay=0"
+              title="CASH-R Initiatives Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <div class="gallery-overlay">
+              <h4>Community Awareness</h4>
+              <p>Engaging youth in climate change education</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="/images/7.jpg" alt="Mountain landscape" />
+            <div class="gallery-overlay">
+              <h4>Natural Beauty</h4>
+              <p>Promoting conservation of natural habitats</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="/images/8.jpg" alt="Mountain landscape" />
+            <div class="gallery-overlay">
+              <h4>Natural Beauty</h4>
+              <p>Promoting conservation of natural habitats</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <iframe
+              width="100%"
+              height="250"
+              src="https://www.youtube.com/embed/LOZA0-Df4rQ?autoplay=0"
+              title="CASH-R Initiatives Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+            <div class="gallery-overlay">
+              <h4>Environmental Awareness</h4>
+              <p>Engaging youth in climate change education</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="/images/3.jpg" alt="Mountain landscape" />
+            <div class="gallery-overlay">
+              <h4>Community Awareness</h4>
+              <p>Engaging youth in climate change education</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="/images/1.jpg" alt="Mountain landscape" />
+            <div class="gallery-overlay">
+              <h4>Natural Beauty</h4>
+              <p>Promoting conservation of natural habitats</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="/images/2.jpg" alt="Mountain landscape" />
+            <div class="gallery-overlay">
+              <h4>Environmental Awareness</h4>
+              <p>Engaging youth in climate change education</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="text-center">
+          <h2>Contact Us</h2>
+          <p>
+            Are you looking for more information or want to support our
+            community? Please reach out to us and we will respond as soon as
+            possible.
+          </p>
+        </div>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Kaduna, Nigeria</p>
+            <p><i class="fas fa-phone"></i> +234 813 146 034</p>
+            <p><i class="fas fa-envelope"></i> cashr.initiative@gmail.com</p>
+            <p><i class="fas fa-globe"></i> www.cashr-initiatives.org.ng</p>
+
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/profile.php?id=61552841123240"
+                target="_blank"
+                ><i class="fab fa-facebook-f" style="color: greenyellow"></i
+              ></a>
+              <a href="https://x.com/Cashrinitiative" target="_blank"
+                ><i class="fab fa-twitter" style="color: greenyellow"></i
+              ></a>
+              <a href="https://www.youtube.com/@CASH-R" target="_blank"
+                ><i class="fab fa-youtube" style="color: greenyellow"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/cash-r-intiatives-1bb4932a3"
+                target="_blank"
+                ><i class="fab fa-linkedin-in" style="color: greenyellow"></i
+              ></a>
+              <a href="https://www.instagram.com/p/C0UzesBMfKf/" target="_blank"
+                ><i class="fab fa-instagram" style="color: greenyellow"></i
+              ></a>
+            </div>
+          </div>
+          <!-- <div class="contact-form">
+            <form id="contactForm" action="#" method="POST">
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+              />
+              <input
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                required
+              />
+              <textarea
+                name="message"
+                placeholder="Your Message"
+                required
+              ></textarea>
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div> -->
+          <div class="contact-form">
+            <form id="contactForm">
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+              />
+              <input
+                type="text"
+                name="subject"
+                placeholder="Subject"
+                required
+              />
+              <textarea
+                name="message"
+                placeholder="Your Message"
+                required
+              ></textarea>
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-container">
+          <div class="footer-column">
+            <img
+              alt="logo"
+              src="./images/cashr-logo.jpg"
+              height="50px"
+              width="50px"
+            />
+            <h3>CASH-R Initiatives</h3>
+            <p style="color: white">
+              Community Actions for Sustainable and Resilient Habitats
+              Initiatives is dedicated to driving positive change in climate
+              change, environmental protection, and urban forestry.
+            </p>
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/profile.php?id=61552841123240"
+                target="_blank"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="https://x.com/Cashrinitiative" target="_blank"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="https://www.youtube.com/@CASH-R" target="_blank"
+                ><i class="fab fa-youtube"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/cash-r-intiatives-1bb4932a3"
+                target="_blank"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="https://www.instagram.com/p/C0UzesBMfKf/" target="_blank"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3 style="color: black">Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Our Services</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3 style="color: black">Our Services</h3>
+            <ul class="footer-links">
+              <li><a href="#">Public Awareness Campaign</a></li>
+              <li><a href="#">Tree Planting Program</a></li>
+              <li><a href="#">Rural Awareness Campaign</a></li>
+              <li><a href="#">Climate Change Awareness</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3 style="color: black">Contact Info</h3>
+            <ul class="footer-links">
+              <li><i class="fas fa-map-marker-alt"></i> Kaduna, Nigeria</li>
+              <li><i class="fas fa-phone"></i> +234 813 146 034</li>
+              <li>
+                <i class="fas fa-envelope"></i> cashr.initiative@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright" style="color: white">
+          <p style="color: white">
+            &copy; <span id="year"></span> CASH-R Initiatives. All Rights
+            Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Load EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+      // Mobile menu toggle
+      const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
+      const navMenu = document.querySelector(".nav-menu");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 70,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Hero slider functionality
+      const slides = document.querySelectorAll(".slide");
+      let currentSlide = 0;
+
+      function showSlide(index) {
+        slides.forEach((slide) => {
+          slide.classList.remove("active");
+        });
+        slides[index].classList.add("active");
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      // Change slide every 5 seconds
+      setInterval(nextSlide, 5000);
+
+      // Initialize first slide
+      showSlide(currentSlide);
+
+      // Contact form submission
+      //   document
+      //     .getElementById("contactForm")
+      //     .addEventListener("submit", function (e) {
+      //       e.preventDefault();
+
+      //       // Get form data
+      //       const formData = new FormData(this);
+      //       const name = formData.get("name");
+      //       const email = formData.get("email");
+      //       const subject = formData.get("subject");
+      //       const message = formData.get("message");
+
+      //       // Create email content
+      //       const emailContent = `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`;
+
+      //       // Send email using EmailJS (you'll need to set up an account)
+      //       // This is just a placeholder - you would need to implement actual email sending
+      //       alert("Thank you for your message! We will get back to you shortly.");
+
+      //       // Reset form
+      //       this.reset();
+      //     });
+
+      (function () {
+        emailjs.init("Eg72035p1uQMKUysq"); // Public Key from EmailJS
+      })();
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Collect form data
+          const formData = {
+            from_name: this.name.value,
+            from_email: this.email.value,
+            subject: this.subject.value,
+            message: this.message.value,
+          };
+
+          // Send message using EmailJS
+          emailjs
+            .send("service_lyhvcbq", "template_te35dth", formData) // SERVICE_ID and TEMPLATE_ID from EmailJS
+            .then(
+              function (response) {
+                alert("✅ Message sent successfully!");
+                console.log("SUCCESS!", response.status, response.text);
+              },
+              function (error) {
+                alert("❌ Failed to send message. Try again.");
+                console.error("FAILED...", error);
+              }
+            );
+
+          // Reset form
+          this.reset();
+        });
+
+      // dynamic year in footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
